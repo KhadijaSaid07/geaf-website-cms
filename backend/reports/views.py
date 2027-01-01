@@ -7,6 +7,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts.models import AdminUser
 from activity_logs.models import ActivityLog
 from activity_logs.services import log_activity
 from cms.models import ContentApproval, Event, NewsArticle, Program, Project, Resource
@@ -92,6 +93,7 @@ def _build_report_dataset(category, date_from, date_to):
         subs = _apply_date_filter(NewsletterSubscriber.objects.filter(is_active=True), 'subscribed_at', date_from, date_to)
 
         summary_rows = [
+            ('Total Users', AdminUser.objects.count()),
             ('Total Programs', Program.objects.count()),
             ('Total Projects', projects.count()),
             ('Ongoing Projects', projects.filter(project_status='ongoing').count()),
@@ -294,6 +296,7 @@ class DashboardStatsView(APIView):
             'projects': None,
             'content': None,
             'communications': None,
+            'total_users': AdminUser.objects.count() if user.is_super_admin() else None,
             'recent_activities': [],
         }
 
