@@ -30,6 +30,9 @@ export default function PublicLayout() {
 
   const whatsappDigits = (settings.whatsapp || '+255622303897').replace(/[^0-9]/g, '');
   const instaHandle = (settings.instagram || '@greenenergyaccessfoundation').replace(/^@/, '');
+  const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    'Hello Green Energy Access Foundation! I visited your official website and would like to learn more about your programs and connect with your team. Thank you!'
+  )}`;
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
@@ -136,125 +139,86 @@ export default function PublicLayout() {
         </AnimatePresence>
       </header>
 
-      {/* Main Content starts cleanly right under the 71.5px fixed Header */}
+      {/* Main Content starts cleanly right under the fixed Header */}
       <main className="flex-1 pt-[72px]">
         <Outlet />
       </main>
 
-      {/* Distinct Deep Forest Footer with Solar Yellow Top Divider */}
+      {/* Sleek, Minimal Deep Forest Footer with Icon Links */}
       <footer className="border-t-4 border-solar-400 bg-forest-950 text-forest-100">
-        <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 sm:pb-12 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand & Contact */}
-            <div className="lg:col-span-4">
-              <BrandLogo size="lg" dark />
-              <p className="mt-4 text-sm font-medium text-solar-300">{settings.slogan}</p>
-              <p className="mt-2 text-sm leading-relaxed text-forest-200/90">
-                Dedicated to advancing Green Energy, Climate Change resilience, Environmental Conservation, and Youth Empowerment from Bububu, Zanzibar, Tanzania.
-              </p>
-              <div className="mt-5 space-y-2.5 text-sm text-forest-200">
-                <p>
-                  <Link to="/contact" className="inline-flex items-start gap-2 underline decoration-forest-700 underline-offset-4">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-solar-400" />
-                    <span>{settings.location}</span>
+        <div className="mx-auto max-w-7xl px-4 pb-24 pt-10 sm:px-6 sm:pb-10 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            {/* Brand + Compact Direct Icon Links */}
+            <div className="lg:col-span-5">
+              <BrandLogo size="md" dark />
+              <p className="mt-3 text-sm font-medium text-solar-300">{settings.slogan}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <Link
+                  to="/contact"
+                  title={settings.location}
+                  aria-label="Office Location"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                >
+                  <MapPin className="h-4 w-4" />
+                </Link>
+                <a
+                  href={`mailto:${settings.email}`}
+                  title={settings.email}
+                  aria-label="Send Email"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={`WhatsApp ${settings.whatsapp}`}
+                  aria-label="WhatsApp Chat"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                </a>
+                <a
+                  href={`https://instagram.com/${instaHandle}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={`Instagram ${settings.instagram}`}
+                  aria-label="Instagram"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* Compact Quick Links */}
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-forest-200">
+                {NAV_LINKS.slice(1).map((item) => (
+                  <Link key={item.to} to={item.to} className="hover:text-solar-300">
+                    {item.label}
                   </Link>
-                </p>
-                <p>
-                  <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2 break-all underline decoration-forest-700 underline-offset-4">
-                    <Mail className="h-4 w-4 shrink-0 text-solar-400" />
-                    <span>{settings.email}</span>
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello Green Energy Access Foundation! I visited your official website and would like to learn more about your programs and connect with your team. Thank you!')}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 underline decoration-forest-700 underline-offset-4"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-solar-400" />
-                    <span>WhatsApp: {settings.whatsapp}</span>
-                  </a>
-                </p>
-                <p>
-                  <a href={`https://instagram.com/${instaHandle}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline decoration-forest-700 underline-offset-4">
-                    <Instagram className="h-4 w-4 shrink-0 text-solar-400" />
-                    <span>Instagram: {settings.instagram}</span>
-                  </a>
-                </p>
+                ))}
               </div>
             </div>
 
-            {/* Quick Links */}
-            <div className="lg:col-span-2">
-              <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-                Explore
-              </h4>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {NAV_LINKS.slice(0, 5).map((item) => (
-                  <li key={item.to}>
-                    <Link to={item.to} className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Participation Links */}
-            <div className="lg:col-span-2">
-              <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-                Participate
-              </h4>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link to="/get-involved" className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                    Volunteer With Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/get-involved?tab=membership" className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                    Become a Member
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/get-involved?tab=partnership" className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                    Partner With GEAF
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/resources" className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                    Resources & Reports
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="text-forest-200 underline decoration-forest-800 underline-offset-4">
-                    Contact Us
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="lg:col-span-4">
+            {/* Compact Newsletter */}
+            <div className="lg:col-span-7">
               <NewsletterBox compact />
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-forest-800 pt-6 text-xs text-forest-300 sm:flex-row">
-            <p>
-              &copy; {new Date().getFullYear()} {settings.organization_name}. All rights reserved.
-            </p>
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-forest-800 pt-5 text-xs text-forest-300 sm:flex-row">
+            <p>&copy; {new Date().getFullYear()} {settings.organization_name}.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/terms-of-service" className="text-forest-200 underline underline-offset-4">
+              <Link to="/terms-of-service" className="text-forest-200 hover:text-solar-300">
                 Terms of Service
               </Link>
-              <Link to="/privacy-policy" className="text-forest-200 underline underline-offset-4">
+              <Link to="/privacy-policy" className="text-forest-200 hover:text-solar-300">
                 Privacy Policy
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 rounded-full border border-forest-700 bg-forest-900 px-3.5 py-1.5 font-semibold text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-forest-700 bg-forest-900 px-3.5 py-1.5 font-semibold text-white transition hover:bg-forest-800"
               >
                 <LogIn className="h-3.5 w-3.5 text-solar-400" />
                 Login

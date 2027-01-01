@@ -46,6 +46,11 @@ export default function AboutPage() {
   const objectives = Array.isArray(sections.objectives) ? sections.objectives : [];
   const leadership = Array.isArray(sections.leadership) ? sections.leadership : [];
 
+  const cleanText = (val, fallback) => {
+    if (!val || String(val).includes('[Editable Placeholder]')) return fallback;
+    return val;
+  };
+
   return (
     <PageTransition>
       {/* Modern Editorial Hero Header */}
@@ -100,18 +105,10 @@ export default function AboutPage() {
                       Organization Introduction
                     </h2>
                     <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-slate-600">
-                      {sections.introduction ||
-                        'Green Energy Access Foundation (GEAF) operates from Bububu, Zanzibar, Tanzania across Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'}
-                    </p>
-                  </div>
-
-                  <div className="rounded-3xl border border-forest-100 bg-forest-50/70 p-6">
-                    <h3 className="font-display text-lg font-bold text-forest-950">
-                      Organization Background
-                    </h3>
-                    <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
-                      {sections.background ||
-                        'Editable organizational background managed from the GEAF Administrative Dashboard.'}
+                      {cleanText(
+                        sections.introduction,
+                        'Green Energy Access Foundation (GEAF) operates from Bububu, Zanzibar, Tanzania across Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'
+                      )}
                     </p>
                   </div>
                 </div>
@@ -153,7 +150,10 @@ export default function AboutPage() {
                     </div>
                     <h2 className="mt-5 font-display text-2xl font-extrabold">Our Mission</h2>
                     <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-forest-100/95">
-                      {sections.mission || 'Official mission statement manageable via GEAF CMS.'}
+                      {cleanText(
+                        sections.mission,
+                        'To empower communities with sustainable clean energy knowledge, environmental stewardship, and youth-led climate action.'
+                      )}
                     </p>
                   </div>
                 </div>
@@ -167,7 +167,10 @@ export default function AboutPage() {
                       Our Vision
                     </h2>
                     <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-slate-700">
-                      {sections.vision || 'Official vision statement manageable via GEAF CMS.'}
+                      {cleanText(
+                        sections.vision,
+                        'Resilient communities thriving with clean energy access and protected natural ecosystems.'
+                      )}
                     </p>
                   </div>
                 </div>

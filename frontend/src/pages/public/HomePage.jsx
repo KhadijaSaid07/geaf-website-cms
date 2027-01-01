@@ -589,107 +589,99 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 6. LATEST NEWS & UPCOMING EVENTS */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2">
-            {/* News */}
-            <FadeInSection>
-              <div className="flex items-center justify-between">
-                <h2 className="flex items-center gap-2.5 font-display text-2xl font-extrabold text-forest-950">
-                  <Newspaper className="h-6 w-6 text-forest-700" />
-                  Latest News & Updates
-                </h2>
-                <Link to="/news-events" className="text-sm font-bold text-forest-800">
-                  View All
-                </Link>
-              </div>
-              {news.length === 0 ? (
-                <div className="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-forest-50/50 p-6 text-sm text-slate-600">
-                  Published GEAF news articles and official announcements will appear here automatically.
-                </div>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  {news.map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/news/${item.slug}`}
-                      className="flex gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                    >
-                      {item.resolved_image && (
-                        <img
-                          src={item.resolved_image}
-                          alt={item.title}
-                          className="h-24 w-24 shrink-0 rounded-xl object-cover"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 text-xs text-slate-500">
-                          <StatusBadge status="published" label={item.category_display} />
-                          {item.publication_date && <span>{item.publication_date}</span>}
+      {/* 6. LATEST NEWS & UPCOMING EVENTS (only shown when published items exist - no empty filler boxes) */}
+      {(news.length > 0 || events.length > 0) && (
+        <section className="bg-white py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className={`grid gap-10 ${news.length > 0 && events.length > 0 ? 'lg:grid-cols-2' : 'grid-cols-1'}`}>
+              {news.length > 0 && (
+                <FadeInSection>
+                  <div className="flex items-center justify-between">
+                    <h2 className="flex items-center gap-2.5 font-display text-2xl font-extrabold text-forest-950">
+                      <Newspaper className="h-6 w-6 text-forest-700" />
+                      Latest News & Updates
+                    </h2>
+                    <Link to="/news-events" className="text-sm font-bold text-forest-800">
+                      View All
+                    </Link>
+                  </div>
+                  <div className="mt-5 space-y-4">
+                    {news.map((item) => (
+                      <Link
+                        key={item.id}
+                        to={`/news/${item.slug}`}
+                        className="flex gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                      >
+                        {item.resolved_image && (
+                          <img
+                            src={item.resolved_image}
+                            alt={item.title}
+                            className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-500">
+                            <StatusBadge status="published" label={item.category_display} />
+                            {item.publication_date && <span>{item.publication_date}</span>}
+                          </div>
+                          <h3 className="mt-1.5 font-display text-base font-bold text-forest-950">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 line-clamp-2 text-sm text-slate-600">
+                            {item.excerpt || item.content}
+                          </p>
                         </div>
-                        <h3 className="mt-1.5 font-display text-base font-bold text-forest-950">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 text-sm text-slate-600">
-                          {item.excerpt || item.content}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                      </Link>
+                    ))}
+                  </div>
+                </FadeInSection>
               )}
-            </FadeInSection>
 
-            {/* Events */}
-            <FadeInSection delay={0.12}>
-              <div className="flex items-center justify-between">
-                <h2 className="flex items-center gap-2.5 font-display text-2xl font-extrabold text-forest-950">
-                  <Calendar className="h-6 w-6 text-forest-700" />
-                  Upcoming Events
-                </h2>
-                <Link to="/news-events" className="text-sm font-bold text-forest-800">
-                  View All
-                </Link>
-              </div>
-              {events.length === 0 ? (
-                <div className="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-forest-50/50 p-6 text-sm text-slate-600">
-                  No upcoming events are currently scheduled. Subscribe to our newsletter below to receive notifications as soon as new community events are announced.
-                </div>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  {events.map((ev) => (
-                    <Link
-                      key={ev.id}
-                      to={`/events/${ev.slug}`}
-                      className="flex gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                    >
-                      {ev.resolved_image && (
-                        <img
-                          src={ev.resolved_image}
-                          alt={ev.title}
-                          className="h-24 w-24 shrink-0 rounded-xl object-cover"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-forest-700">
-                          {new Date(ev.start_datetime).toLocaleString()}
-                        </p>
-                        <h3 className="mt-1 font-display text-base font-bold text-forest-950">
-                          {ev.title}
-                        </h3>
-                        <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                          <MapPin className="h-3.5 w-3.5" /> {ev.location}
-                        </p>
-                      </div>
+              {events.length > 0 && (
+                <FadeInSection delay={0.12}>
+                  <div className="flex items-center justify-between">
+                    <h2 className="flex items-center gap-2.5 font-display text-2xl font-extrabold text-forest-950">
+                      <Calendar className="h-6 w-6 text-forest-700" />
+                      Upcoming Events
+                    </h2>
+                    <Link to="/news-events" className="text-sm font-bold text-forest-800">
+                      View All
                     </Link>
-                  ))}
-                </div>
+                  </div>
+                  <div className="mt-5 space-y-4">
+                    {events.map((ev) => (
+                      <Link
+                        key={ev.id}
+                        to={`/events/${ev.slug}`}
+                        className="flex gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                      >
+                        {ev.resolved_image && (
+                          <img
+                            src={ev.resolved_image}
+                            alt={ev.title}
+                            className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-bold text-forest-700">
+                            {new Date(ev.start_datetime).toLocaleString()}
+                          </p>
+                          <h3 className="mt-1 font-display text-base font-bold text-forest-950">
+                            {ev.title}
+                          </h3>
+                          <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                            <MapPin className="h-3.5 w-3.5" /> {ev.location}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </FadeInSection>
               )}
-            </FadeInSection>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 7. LIGHT & DISTINCT GET INVOLVED SECTION (clearly separated from dark Footer) */}
       <section className="border-t border-forest-100 bg-gradient-to-b from-forest-50 via-emerald-50/40 to-forest-50 py-16 sm:py-20">
