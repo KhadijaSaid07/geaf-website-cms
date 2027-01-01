@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Instagram, Mail, MapPin, MessageCircle, Send, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Copy, Instagram, Mail, MapPin, MessageCircle, Send, Sparkles } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import {
@@ -37,6 +38,14 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [result, setResult] = useState(null);
+  const [copiedRef, setCopiedRef] = useState(false);
+
+  const copyReference = (ref) => {
+    if (!ref) return;
+    navigator.clipboard?.writeText(ref).catch(() => {});
+    setCopiedRef(true);
+    setTimeout(() => setCopiedRef(false), 2500);
+  };
 
   const whatsappDigits = (settings.whatsapp || '+255622303897').replace(/[^0-9]/g, '');
   const instaHandle = (settings.instagram || '@greenenergyaccessfoundation').replace(/^@/, '');
@@ -170,18 +179,34 @@ export default function ContactPage() {
                 <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-950">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                    <div>
+                    <div className="flex-1">
                       <p className="font-bold">
-                        Your message has been submitted to the Green Energy Access Foundation Team! Reference:{' '}
-                        <span className="rounded bg-white px-2 py-0.5 font-mono text-forest-900 ring-1 ring-emerald-300">
+                        Your message has been submitted to the Green Energy Access Foundation Team!
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span>Reference Number:</span>
+                        <span className="rounded-lg bg-white px-2.5 py-1 font-mono font-extrabold text-forest-900 ring-1 ring-emerald-300">
                           {result.reference_number}
                         </span>
-                      </p>
-                      <p className="mt-1 text-xs text-emerald-800">
-                        {result.email_sent
-                          ? 'A confirmation email has been delivered to your inbox.'
-                          : 'Thank you for reaching out. The Green Energy Access Foundation Team has received your message and will follow up promptly.'}
-                      </p>
+                        <button
+                          type="button"
+                          onClick={() => copyReference(result.reference_number)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                          {copiedRef ? 'Copied!' : 'Copy'}
+                        </button>
+                      </div>
+                      <div className="mt-3 rounded-xl bg-white/80 p-3 text-xs leading-relaxed text-emerald-950 ring-1 ring-emerald-200">
+                        <p className="font-bold">Please save your reference number.</p>
+                        <p className="mt-1">
+                          To check the status of your inquiry anytime, visit{' '}
+                          <Link to="/get-involved?tab=track" className="font-bold text-forest-800 underline">
+                            Get Involved &gt; Track Application
+                          </Link>{' '}
+                          and enter your reference number.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>

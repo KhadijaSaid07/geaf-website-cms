@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Handshake, HeartHandshake, Search, Send, Sparkles, UserPlus } from 'lucide-react';
+import { CheckCircle2, Copy, Handshake, HeartHandshake, Search, Send, Sparkles, UserPlus } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
 import { AnimatedWords, MotionPicture, PageTransition } from '../../components/common/MotionPrimitives';
 import ToastBanner from '../../components/common/ToastBanner';
@@ -37,6 +37,14 @@ export default function GetInvolvedPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successResult, setSuccessResult] = useState(null);
+  const [copiedRef, setCopiedRef] = useState(false);
+
+  const copyReference = (ref) => {
+    if (!ref) return;
+    navigator.clipboard?.writeText(ref).catch(() => {});
+    setCopiedRef(true);
+    setTimeout(() => setCopiedRef(false), 2500);
+  };
 
   const [volForm, setVolForm] = useState({
     full_name: '',
@@ -170,22 +178,40 @@ export default function GetInvolvedPage() {
             <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700" />
-                <div>
+                <div className="flex-1">
                   <h3 className="font-display text-base font-bold">
                     Submitted to the Green Energy Access Foundation Team
                   </h3>
-                  <p className="mt-1 text-sm">
-                    Your unique reference number is{' '}
-                    <span className="rounded bg-white px-2 py-0.5 font-mono font-bold text-forest-900 ring-1 ring-emerald-300">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="text-sm">Your Reference Number:</span>
+                    <span className="rounded-lg bg-white px-2.5 py-1 font-mono text-sm font-extrabold text-forest-900 ring-1 ring-emerald-300">
                       {successResult.reference_number}
                     </span>
-                    . Please keep this reference number to track your application status.
-                  </p>
-                  <p className="mt-1.5 text-xs text-emerald-800">
-                    {successResult.email_sent
-                      ? 'A confirmation email has been sent to your email address.'
-                      : 'Thank you! The Green Energy Access Foundation Team has received your submission and will review it promptly.'}
-                  </p>
+                    <button
+                      type="button"
+                      onClick={() => copyReference(successResult.reference_number)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                      {copiedRef ? 'Copied!' : 'Copy'}
+                    </button>
+                  </div>
+                  <div className="mt-3 rounded-xl bg-white/80 p-3 text-xs leading-relaxed text-emerald-950 ring-1 ring-emerald-200">
+                    <p className="font-bold">Important: Please save this reference number.</p>
+                    <p className="mt-1">
+                      <strong>Where & how to use it:</strong> Open the <strong>Track Application</strong> tab on this page (<strong>Get Involved &gt; Track Application</strong>), enter your reference number, and click <strong>Check Status</strong> to view live updates from the Green Energy Access Foundation Team.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTrackRef(successResult.reference_number);
+                        switchTab('track');
+                      }}
+                      className="mt-2 inline-flex items-center gap-1 font-bold text-forest-800 underline"
+                    >
+                      Go to Track Application now
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
