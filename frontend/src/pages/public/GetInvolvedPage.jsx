@@ -171,7 +171,9 @@ export default function GetInvolvedPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700" />
                 <div>
-                  <h3 className="font-display text-base font-bold">Submission Received</h3>
+                  <h3 className="font-display text-base font-bold">
+                    Submitted to the Green Energy Access Foundation Team
+                  </h3>
                   <p className="mt-1 text-sm">
                     Your unique reference number is{' '}
                     <span className="rounded bg-white px-2 py-0.5 font-mono font-bold text-forest-900 ring-1 ring-emerald-300">
@@ -182,7 +184,7 @@ export default function GetInvolvedPage() {
                   <p className="mt-1.5 text-xs text-emerald-800">
                     {successResult.email_sent
                       ? 'A confirmation email has been sent to your email address.'
-                      : `Note: ${successResult.email_notice}`}
+                      : 'Thank you! The Green Energy Access Foundation Team has received your submission and will review it promptly.'}
                   </p>
                 </div>
               </div>

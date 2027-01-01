@@ -120,7 +120,7 @@ export default function ContactPage() {
             </a>
 
             <a
-              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello GEAF, I would like to connect with your team.')}`}
+              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello Green Energy Access Foundation! I visited your official website and would like to connect with your team. Thank you!')}`}
               target="_blank"
               rel="noreferrer"
               className="block rounded-3xl border border-slate-200 bg-white p-5 shadow-soft"
@@ -157,7 +157,7 @@ export default function ContactPage() {
                 Send Us a Direct Message
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                Select a category and send your message directly to the GEAF administrative team. GEAF does not process online donations or payments through this website.
+                Select a category and send your message directly to the Green Energy Access Foundation Team. We do not process online donations or payments through this website.
               </p>
 
               {errorMsg && (
@@ -172,7 +172,7 @@ export default function ContactPage() {
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
                     <div>
                       <p className="font-bold">
-                        Message sent successfully! Reference:{' '}
+                        Your message has been submitted to the Green Energy Access Foundation Team! Reference:{' '}
                         <span className="rounded bg-white px-2 py-0.5 font-mono text-forest-900 ring-1 ring-emerald-300">
                           {result.reference_number}
                         </span>
@@ -180,7 +180,7 @@ export default function ContactPage() {
                       <p className="mt-1 text-xs text-emerald-800">
                         {result.email_sent
                           ? 'A confirmation email has been delivered to your inbox.'
-                          : 'Our team has received your message in the GEAF administrative inbox and will follow up promptly.'}
+                          : 'Thank you for reaching out. The Green Energy Access Foundation Team has received your message and will follow up promptly.'}
                       </p>
                     </div>
                   </div>
