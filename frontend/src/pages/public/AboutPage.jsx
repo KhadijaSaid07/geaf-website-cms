@@ -228,29 +228,29 @@ export default function AboutPage() {
               </div>
             </FadeInSection>
 
-            {/* Leadership */}
-            <FadeInSection>
-              <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft sm:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-2xl bg-forest-900 p-2.5 text-solar-300">
-                      <Users className="h-6 w-6" />
+            {/* Leadership (hidden until verified leadership profiles exist) */}
+            {leadership.length > 0 && (
+              <FadeInSection>
+                <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft sm:p-10">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-2xl bg-forest-900 p-2.5 text-solar-300">
+                        <Users className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h2 className="font-display text-2xl font-extrabold text-forest-950">
+                          Leadership & Governance
+                        </h2>
+                        <p className="text-xs text-slate-500">
+                          Verified leadership information published by GEAF
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="font-display text-2xl font-extrabold text-forest-950">
-                        Leadership & Governance
-                      </h2>
-                      <p className="text-xs text-slate-500">
-                        Verified leadership information published by GEAF
-                      </p>
-                    </div>
+                    <Link to="/get-involved" className="btn-primary rounded-full px-5 py-2.5 text-xs">
+                      <HeartHandshake className="h-4 w-4" /> Work With Us
+                    </Link>
                   </div>
-                  <Link to="/get-involved" className="btn-primary rounded-full px-5 py-2.5 text-xs">
-                    <HeartHandshake className="h-4 w-4" /> Work With Us
-                  </Link>
-                </div>
 
-                {leadership.length > 0 ? (
                   <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {leadership.map((member, idx) => (
                       <div
@@ -265,14 +265,9 @@ export default function AboutPage() {
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <div className="mt-6 rounded-2xl border border-dashed border-forest-200 bg-forest-50/50 p-6 text-sm text-slate-600">
-                    {sections.leadership_note ||
-                      'Official GEAF leadership profiles will be published here once verified and added through the Administrative Dashboard.'}
-                  </div>
-                )}
-              </div>
-            </FadeInSection>
+                </div>
+              </FadeInSection>
+            )}
 
             {/* Bottom Motivating CTA */}
             <FadeInSection>
