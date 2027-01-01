@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Instagram, LogIn, Mail, MapPin, Menu, MessageCircle, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import NewsletterBox from './NewsletterBox';
+import WhatsAppChatButton from './WhatsAppChatButton';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
 const NAV_LINKS = [
@@ -276,6 +277,8 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
+      {/* Floating Direct WhatsApp Chat Button */}
+      <WhatsAppChatButton />
     </div>
   );
 }
