@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
+  Bell,
   Calendar,
   CheckSquare,
   ChevronDown,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import logoImg from '../../assets/logo.png';
 import { useAuth } from '../../context/AuthContext';
+import api from '../../services/api';
 
 const ROUTE_LABELS = {
   '/admin': 'Dashboard',
@@ -47,7 +49,10 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState({ count: 0, items: [] });
   const profileRef = useRef(null);
+  const notifRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -56,10 +61,26 @@ export default function AdminLayout() {
       if (profileRef.current && !profileRef.current.contains(e.target)) {
         setProfileMenuOpen(false);
       }
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get('/reports/notifications/')
+      .then((res) => {
+        if (active && res.data) setNotifications(res.data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [location.pathname]);
 
   const displayName = user?.first_name
     ? `${user.first_name} ${user.last_name || ''}`.trim()
@@ -265,8 +286,76 @@ export default function AdminLayout() {
             </div>
           </div>
 
-          {/* Profile Name + Dropdown Menu */}
-          <div className="relative shrink-0" ref={profileRef}>
+          {/* Right Controls: Live Notification Bell + Profile Dropdown */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            {/* Notification Bell */}
+            <div className="relative" ref={notifRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  setNotifOpen((prev) => !prev);
+                  setProfileMenuOpen(false);
+                }}
+                aria-label="Open notifications"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-forest-950 transition hover:border-forest-300 hover:bg-forest-50"
+              >
+                <Bell className="h-5 w-5" />
+                {notifications.count > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-extrabold text-white ring-2 ring-white">
+                    {notifications.count > 9 ? '9+' : notifications.count}
+                  </span>
+                )}
+              </button>
+
+              <AnimatePresence>
+                {notifOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-80 max-w-[88vw] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+                  >
+                    <div className="flex items-center justify-between border-b border-slate-100 bg-forest-50/70 px-4 py-3">
+                      <p className="font-display text-sm font-bold text-forest-950">Notifications</p>
+                      <span className="rounded-full bg-forest-900 px-2 py-0.5 text-[11px] font-bold text-solar-300">
+                        {notifications.count} alert{notifications.count === 1 ? '' : 's'}
+                      </span>
+                    </div>
+                    <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+                      {!notifications.items || notifications.items.length === 0 ? (
+                        <p className="px-4 py-6 text-center text-xs text-slate-500">
+                          All caught up! No pending notifications right now.
+                        </p>
+                      ) : (
+                        notifications.items.map((n) => (
+                          <button
+                            key={n.id}
+                            type="button"
+                            onClick={() => {
+                              setNotifOpen(false);
+                              navigate(n.route);
+                            }}
+                            className="block w-full px-4 py-3 text-left transition hover:bg-forest-50/70"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-forest-950">{n.title}</span>
+                              <span className="text-[10px] text-slate-400">
+                                {new Date(n.created_at).toLocaleDateString()}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">{n.message}</p>
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Profile Name + Dropdown Menu */}
+            <div className="relative" ref={profileRef}>
             <button
               type="button"
               onClick={() => setProfileMenuOpen((prev) => !prev)}
@@ -322,6 +411,7 @@ export default function AdminLayout() {
                 </motion.div>
               )}
             </AnimatePresence>
+            </div>
           </div>
         </header>
 

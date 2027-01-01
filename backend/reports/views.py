@@ -351,6 +351,85 @@ class DashboardStatsView(APIView):
         return Response(data)
 
 
+class NotificationsView(APIView):
+    """Live role-scoped notifications for important administrative actions."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        items = []
+
+        if user.is_super_admin() or user.has_perm_code('approve_content'):
+            pending_approvals = ContentApproval.objects.filter(status='pending').order_by('-submitted_at')[:5]
+            for ap in pending_approvals:
+                items.append({
+                    'id': f'approval-{ap.id}',
+                    'type': 'approval',
+                    'title': 'Content Awaiting Approval',
+                    'message': f'{ap.get_content_type_display()}: "{ap.content_title}"',
+                    'route': '/admin/approvals',
+                    'created_at': ap.submitted_at,
+                })
+
+        if user.is_super_admin() or user.has_perm_code('manage_applications'):
+            for v in VolunteerApplication.objects.filter(status='pending').order_by('-submitted_at')[:3]:
+                items.append({
+                    'id': f'vol-{v.id}',
+                    'type': 'application',
+                    'title': 'New Volunteer Application',
+                    'message': f'{v.full_name} ({v.reference_number})',
+                    'route': '/admin/applications',
+                    'created_at': v.submitted_at,
+                })
+            for m in MembershipApplication.objects.filter(status='pending').order_by('-submitted_at')[:3]:
+                items.append({
+                    'id': f'mem-{m.id}',
+                    'type': 'application',
+                    'title': 'New Membership Application',
+                    'message': f'{m.full_name} ({m.reference_number})',
+                    'route': '/admin/applications',
+                    'created_at': m.submitted_at,
+                })
+            for p in PartnershipInquiry.objects.filter(status='pending').order_by('-submitted_at')[:3]:
+                items.append({
+                    'id': f'prt-{p.id}',
+                    'type': 'application',
+                    'title': 'New Partnership Inquiry',
+                    'message': f'{p.organization_name} ({p.reference_number})',
+                    'route': '/admin/applications',
+                    'created_at': p.submitted_at,
+                })
+
+        if user.is_super_admin() or user.has_perm_code('manage_messages'):
+            for msg in ContactMessage.objects.filter(is_read=False).order_by('-submitted_at')[:5]:
+                items.append({
+                    'id': f'msg-{msg.id}',
+                    'type': 'message',
+                    'title': 'Unread Contact Message',
+                    'message': f'{msg.full_name}: {msg.subject}',
+                    'route': '/admin/messages',
+                    'created_at': msg.submitted_at,
+                })
+
+        if user.is_super_admin() or user.has_perm_code('view_activity_logs'):
+            failed = ActivityLog.objects.filter(action='login_failed').order_by('-created_at')[:3]
+            for lg in failed:
+                items.append({
+                    'id': f'sec-{lg.id}',
+                    'type': 'security',
+                    'title': 'Failed Login Alert',
+                    'message': lg.description,
+                    'route': '/admin/activity-logs',
+                    'created_at': lg.created_at,
+                })
+
+        items.sort(key=lambda x: x['created_at'], reverse=True)
+        return Response({
+            'count': len(items),
+            'items': items[:15],
+        })
+
+
 class ReportPreviewView(APIView):
     """Returns JSON summary & records for on-screen report viewing before PDF download."""
     permission_classes = [IsAuthenticated]
