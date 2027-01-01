@@ -1,5 +1,16 @@
 from geaf_backend.utils import get_client_ip
-from .models import ActivityLog
+from .models import ActivityLog, AdminNotification
+
+
+def create_notification(*, category='system', title, message, route='/admin', target_permission=''):
+    """Persist an admin notification for important system events."""
+    return AdminNotification.objects.create(
+        category=category,
+        title=str(title)[:200],
+        message=str(message),
+        route=route,
+        target_permission=target_permission,
+    )
 
 
 def log_activity(

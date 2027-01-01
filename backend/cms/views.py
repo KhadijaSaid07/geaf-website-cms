@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.permissions import HasGEAFPermission, IsSuperAdmin
-from activity_logs.services import log_activity
+from activity_logs.services import create_notification, log_activity
 from .models import (
     ContentApproval,
     Event,
@@ -141,6 +141,13 @@ class PublishableAdminViewSetMixin:
             description=f'Submitted {self.content_type_key} "{instance.title}" for Super Administrator approval.',
             record_reference=str(instance.id),
             request=request,
+        )
+        create_notification(
+            category='approval',
+            title='Content Awaiting Approval',
+            message=f'{request.user.username} submitted {self.content_type_key} "{instance.title}" for review.',
+            route='/admin/approvals',
+            target_permission='approve_content',
         )
         return Response({
             'detail': 'Submitted for Super Administrator approval.',

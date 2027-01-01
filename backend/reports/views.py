@@ -8,7 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.models import AdminUser
-from activity_logs.models import ActivityLog
+from activity_logs.models import ActivityLog, AdminNotification
 from activity_logs.services import log_activity
 from cms.models import ContentApproval, Event, NewsArticle, Program, Project, Resource
 from communications.models import (
@@ -352,82 +352,84 @@ class DashboardStatsView(APIView):
 
 
 class NotificationsView(APIView):
-    """Live role-scoped notifications for important administrative actions."""
+    """Persistent role-scoped notifications with mark-as-read and bulk delete."""
     permission_classes = [IsAuthenticated]
 
+    def _get_visible_qs(self, user):
+        qs = AdminNotification.objects.all()
+        if user.is_super_admin():
+            return qs
+        perms = set(user.get_effective_permissions())
+        allowed_ids = [
+            n.id for n in qs
+            if not n.target_permission or n.target_permission in perms
+        ]
+        return qs.filter(id__in=allowed_ids)
+
     def get(self, request):
-        user = request.user
-        items = []
+        qs = self._get_visible_qs(request.user)
+        is_read_param = request.query_params.get('is_read')
+        category_param = request.query_params.get('category')
+        if is_read_param == 'true':
+            qs = qs.filter(is_read=True)
+        elif is_read_param == 'false':
+            qs = qs.filter(is_read=False)
+        if category_param:
+            qs = qs.filter(category=category_param)
 
-        if user.is_super_admin() or user.has_perm_code('approve_content'):
-            pending_approvals = ContentApproval.objects.filter(status='pending').order_by('-submitted_at')[:5]
-            for ap in pending_approvals:
-                items.append({
-                    'id': f'approval-{ap.id}',
-                    'type': 'approval',
-                    'title': 'Content Awaiting Approval',
-                    'message': f'{ap.get_content_type_display()}: "{ap.content_title}"',
-                    'route': '/admin/approvals',
-                    'created_at': ap.submitted_at,
-                })
-
-        if user.is_super_admin() or user.has_perm_code('manage_applications'):
-            for v in VolunteerApplication.objects.filter(status='pending').order_by('-submitted_at')[:3]:
-                items.append({
-                    'id': f'vol-{v.id}',
-                    'type': 'application',
-                    'title': 'New Volunteer Application',
-                    'message': f'{v.full_name} ({v.reference_number})',
-                    'route': '/admin/applications',
-                    'created_at': v.submitted_at,
-                })
-            for m in MembershipApplication.objects.filter(status='pending').order_by('-submitted_at')[:3]:
-                items.append({
-                    'id': f'mem-{m.id}',
-                    'type': 'application',
-                    'title': 'New Membership Application',
-                    'message': f'{m.full_name} ({m.reference_number})',
-                    'route': '/admin/applications',
-                    'created_at': m.submitted_at,
-                })
-            for p in PartnershipInquiry.objects.filter(status='pending').order_by('-submitted_at')[:3]:
-                items.append({
-                    'id': f'prt-{p.id}',
-                    'type': 'application',
-                    'title': 'New Partnership Inquiry',
-                    'message': f'{p.organization_name} ({p.reference_number})',
-                    'route': '/admin/applications',
-                    'created_at': p.submitted_at,
-                })
-
-        if user.is_super_admin() or user.has_perm_code('manage_messages'):
-            for msg in ContactMessage.objects.filter(is_read=False).order_by('-submitted_at')[:5]:
-                items.append({
-                    'id': f'msg-{msg.id}',
-                    'type': 'message',
-                    'title': 'Unread Contact Message',
-                    'message': f'{msg.full_name}: {msg.subject}',
-                    'route': '/admin/messages',
-                    'created_at': msg.submitted_at,
-                })
-
-        if user.is_super_admin() or user.has_perm_code('view_activity_logs'):
-            failed = ActivityLog.objects.filter(action='login_failed').order_by('-created_at')[:3]
-            for lg in failed:
-                items.append({
-                    'id': f'sec-{lg.id}',
-                    'type': 'security',
-                    'title': 'Failed Login Alert',
-                    'message': lg.description,
-                    'route': '/admin/activity-logs',
-                    'created_at': lg.created_at,
-                })
-
-        items.sort(key=lambda x: x['created_at'], reverse=True)
+        unread_count = self._get_visible_qs(request.user).filter(is_read=False).count()
+        items = [
+            {
+                'id': n.id,
+                'category': n.category,
+                'category_display': n.get_category_display(),
+                'title': n.title,
+                'message': n.message,
+                'route': n.route,
+                'is_read': n.is_read,
+                'created_at': n.created_at,
+            }
+            for n in qs[:100]
+        ]
         return Response({
-            'count': len(items),
-            'items': items[:15],
+            'count': unread_count,
+            'total': qs.count(),
+            'items': items,
         })
+
+
+class NotificationsMarkReadView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        mark_all = bool(request.data.get('all', False))
+        ids = request.data.get('ids', [])
+        qs = NotificationsView()._get_visible_qs(request.user)
+        if mark_all:
+            updated = qs.filter(is_read=False).update(is_read=True)
+        elif isinstance(ids, list) and len(ids) > 0:
+            updated = qs.filter(id__in=ids).update(is_read=True)
+        else:
+            return Response(
+                {'detail': 'Provide ids or set all=true to mark notifications as read.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response({'updated_count': updated, 'detail': f'Marked {updated} notification(s) as read.'})
+
+
+class NotificationsDeleteView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        ids = request.data.get('ids', [])
+        if not isinstance(ids, list) or len(ids) == 0:
+            return Response(
+                {'detail': 'Provide a non-empty list of notification IDs to delete.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        qs = NotificationsView()._get_visible_qs(request.user).filter(id__in=ids)
+        deleted_count, _ = qs.delete()
+        return Response({'deleted_count': deleted_count, 'detail': f'Deleted {deleted_count} notification(s).'})
 
 
 class ReportPreviewView(APIView):

@@ -13,7 +13,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from activity_logs.services import log_activity
+from activity_logs.services import create_notification, log_activity
 from geaf_backend.utils import send_geaf_email
 from .models import AdminUser, Permission, Role, RolePermission, UserPermission
 from .permissions import IsSuperAdmin
@@ -53,6 +53,13 @@ class LoginView(APIView):
                 module='authentication',
                 description=f'Failed login attempt for identifier "{identifier}".',
                 request=request,
+            )
+            create_notification(
+                category='security',
+                title='Failed Login Attempt',
+                message=f'An unsuccessful login attempt was made for "{identifier}".',
+                route='/admin/activity-logs',
+                target_permission='view_activity_logs',
             )
             return Response(
                 {'detail': 'Invalid username/email or password.'},

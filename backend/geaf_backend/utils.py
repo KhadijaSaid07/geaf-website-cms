@@ -7,8 +7,13 @@ from django.utils import timezone
 
 
 def get_client_ip(request):
+    """Extract the real client IP address across Render, Cloudflare, Nginx, and local proxies."""
     if not request:
         return None
+    for header in ('HTTP_CF_CONNECTING_IP', 'HTTP_TRUE_CLIENT_IP', 'HTTP_X_REAL_IP'):
+        val = (request.META.get(header) or '').strip()
+        if val:
+            return val
     x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
     if x_forwarded_for:
         return x_forwarded_for.split(',')[0].strip()

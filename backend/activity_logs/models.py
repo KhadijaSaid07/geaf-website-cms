@@ -78,3 +78,27 @@ class ActivityLog(models.Model):
 
     def __str__(self):
         return f'[{self.created_at}] {self.username_snapshot} - {self.action} ({self.module})'
+
+
+class AdminNotification(models.Model):
+    CATEGORY_CHOICES = [
+        ('approval', 'Content Approval'),
+        ('application', 'Application / Partnership'),
+        ('message', 'Contact Message'),
+        ('security', 'Security Alert'),
+        ('system', 'System Update'),
+    ]
+
+    category = models.CharField(max_length=24, choices=CATEGORY_CHOICES, default='system', db_index=True)
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+    route = models.CharField(max_length=160, default='/admin')
+    target_permission = models.CharField(max_length=80, blank=True, default='')
+    is_read = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'[{self.category}] {self.title} ({"read" if self.is_read else "unread"})'

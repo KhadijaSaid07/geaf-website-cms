@@ -8,7 +8,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from accounts.permissions import HasGEAFPermission
-from activity_logs.services import log_activity
+from activity_logs.services import create_notification, log_activity
 from geaf_backend.utils import send_geaf_email
 from .models import (
     ApplicationStatusHistory,
@@ -70,6 +70,14 @@ class PublicSubmissionBaseView(generics.CreateAPIView):
         )
 
         recipient_name = getattr(instance, 'full_name', None) or getattr(instance, 'contact_person', 'Applicant')
+        is_contact = self.application_type == 'contact'
+        create_notification(
+            category='message' if is_contact else 'application',
+            title=f'New {self.application_label}',
+            message=f'{recipient_name} submitted {self.application_label.lower()} ({instance.reference_number}).',
+            route='/admin/messages' if is_contact else '/admin/applications',
+            target_permission='manage_messages' if is_contact else 'manage_applications',
+        )
         email_sent, email_note = _send_submission_confirmation(
             instance.email,
             recipient_name,
