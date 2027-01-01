@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
@@ -7,7 +7,6 @@ import {
   CheckSquare,
   ChevronDown,
   FileBarChart2,
-  FileText,
   FolderKanban,
   Inbox,
   LayoutDashboard,
@@ -23,15 +22,34 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import BrandLogo from '../../components/common/BrandLogo';
+import logoImg from '../../assets/logo.png';
 import { useAuth } from '../../context/AuthContext';
+
+const ROUTE_LABELS = {
+  '/admin': 'Dashboard',
+  '/admin/programs': 'Programs',
+  '/admin/projects': 'Projects',
+  '/admin/news': 'News & Updates',
+  '/admin/events': 'Events',
+  '/admin/resources': 'Resources & Media',
+  '/admin/approvals': 'Content Approvals',
+  '/admin/users': 'User Management',
+  '/admin/applications': 'Volunteers, Members & Partners',
+  '/admin/messages': 'Contact Messages',
+  '/admin/newsletter': 'Newsletter Subscribers',
+  '/admin/reports': 'PDF Reports',
+  '/admin/activity-logs': 'Activity Logs',
+  '/admin/settings': 'Settings & Profile',
+};
 
 export default function AdminLayout() {
   const { user, logout, isSuperAdmin, hasPerm, hasAnyPerm } = useAuth();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -54,15 +72,16 @@ export default function AdminLayout() {
     .slice(0, 2)
     .toUpperCase();
 
+  const currentPageTitle = ROUTE_LABELS[location.pathname] || 'Dashboard';
+
   const navGroups = [
     {
-      topic: 'Overview',
+      topic: 'Menu',
       items: [{ to: '/admin', label: 'Dashboard', Icon: LayoutDashboard, show: true, end: true }],
     },
     {
       topic: 'Content Management',
       items: [
-        { to: '/admin/pages', label: 'Website Pages', Icon: FileText, show: hasPerm('manage_pages') },
         { to: '/admin/programs', label: 'Programs', Icon: Layers, show: hasPerm('manage_programs') },
         { to: '/admin/projects', label: 'Projects', Icon: FolderKanban, show: hasPerm('manage_projects') },
         { to: '/admin/news', label: 'News & Updates', Icon: Newspaper, show: hasPerm('manage_news') },
@@ -76,7 +95,6 @@ export default function AdminLayout() {
             isSuperAdmin ||
             hasAnyPerm([
               'approve_content',
-              'manage_pages',
               'manage_programs',
               'manage_projects',
               'manage_news',
@@ -120,14 +138,29 @@ export default function AdminLayout() {
 
   const SidebarContent = ({ onLinkClick }) => (
     <div className="flex h-full flex-col bg-forest-950 text-forest-100">
-      <div className="flex items-center justify-between border-b border-forest-800 px-4 py-4">
-        <BrandLogo size="sm" dark />
+      {/* Crisp White Brand Header matching SUZA-style layout */}
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4">
+        <div className="flex items-center gap-2.5">
+          <img
+            src={logoImg}
+            alt="Green Energy Access Foundation Official Logo"
+            className="h-10 w-10 rounded-full object-contain shadow-xs ring-1 ring-forest-900/10"
+          />
+          <div className="leading-tight">
+            <span className="block font-display text-xs font-extrabold text-forest-950">
+              Green Energy
+            </span>
+            <span className="block text-[10px] font-semibold text-forest-700">
+              Access Foundation
+            </span>
+          </div>
+        </div>
         {onLinkClick && (
           <button
             type="button"
             onClick={onLinkClick}
             aria-label="Close sidebar"
-            className="rounded-lg p-1.5 text-forest-200 lg:hidden"
+            className="rounded-lg p-1.5 text-forest-900 md:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -137,7 +170,7 @@ export default function AdminLayout() {
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Dashboard navigation">
         {navGroups.map((group) => (
           <div key={group.topic}>
-            <p className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-widest text-solar-300/80">
+            <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-widest text-solar-300/80">
               {group.topic}
             </p>
             <div className="space-y-1">
@@ -148,7 +181,7 @@ export default function AdminLayout() {
                   end={end}
                   onClick={onLinkClick}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
+                    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors duration-150 sm:text-sm ${
                       isActive
                         ? 'bg-solar-400 font-bold text-forest-950 shadow-sm'
                         : 'text-forest-100/90 hover:bg-forest-900 hover:text-white'
@@ -163,64 +196,71 @@ export default function AdminLayout() {
           </div>
         ))}
       </nav>
-
-      <div className="border-t border-forest-800 p-4 text-xs text-forest-300">
-        <p className="font-semibold text-white">GEAF Workspace</p>
-        <p className="mt-0.5 text-[11px] text-forest-300">Powering Communities, Protecting Nature</p>
-      </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen w-full bg-slate-50 text-slate-900 lg:h-screen lg:overflow-hidden">
-      {/* Desktop Permanent Fixed Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-forest-900 lg:block lg:h-full">
-        <SidebarContent />
-      </aside>
+    <div className="flex min-h-screen w-full bg-slate-100/80 text-slate-900 md:h-screen md:overflow-hidden">
+      {/* Desktop & Mobile-Desktop-Site Collapsible Sidebar (visible from md: 768px+) */}
+      {!desktopCollapsed && (
+        <aside className="hidden w-60 shrink-0 border-r border-forest-900/20 shadow-md md:block md:h-full">
+          <SidebarContent />
+        </aside>
+      )}
 
-      {/* Mobile / Tablet Slide-over Sidebar Drawer */}
+      {/* Small Mobile Slide-over Drawer (< 768px) */}
       <AnimatePresence>
-        {sidebarOpen && (
-          <div className="fixed inset-0 z-50 flex lg:hidden">
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 flex md:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSidebarOpen(false)}
+              onClick={() => setMobileOpen(false)}
               className="fixed inset-0 bg-forest-950/60 backdrop-blur-xs"
             />
             <motion.aside
-              initial={{ x: -280 }}
+              initial={{ x: -260 }}
               animate={{ x: 0 }}
-              exit={{ x: -280 }}
+              exit={{ x: -260 }}
               transition={{ type: 'spring', stiffness: 320, damping: 30 }}
               className="relative z-10 h-full w-64 max-w-[82vw] shadow-2xl"
             >
-              <SidebarContent onLinkClick={() => setSidebarOpen(false)} />
+              <SidebarContent onLinkClick={() => setMobileOpen(false)} />
             </motion.aside>
           </div>
         )}
       </AnimatePresence>
 
-      {/* Main Workspace (only main scrolls/loads; header & sidebar stay locked) */}
-      <div className="flex min-w-0 flex-1 flex-col lg:h-full lg:overflow-hidden">
-        {/* Clean Modern Admin Header with User Name + Profile & Logout Menu (No Public Website Link) */}
-        <header className="sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-xs backdrop-blur sm:px-6">
+      {/* Main Content Shell (only main scrolls; sidebar & topbar remain locked) */}
+      <div className="flex min-w-0 flex-1 flex-col md:h-full md:overflow-hidden">
+        {/* Clean White Top Navbar */}
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
+            {/* Mobile drawer toggle */}
             <button
               type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open dashboard menu"
-              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 p-2 text-forest-950 lg:hidden"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-forest-950 transition hover:bg-forest-50 md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            {/* Desktop / Desktop-Site sidebar collapse toggle */}
+            <button
+              type="button"
+              onClick={() => setDesktopCollapsed((prev) => !prev)}
+              aria-label="Toggle sidebar"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-forest-950 transition hover:bg-forest-50 md:inline-flex"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-extrabold text-forest-950 sm:text-base">
-                GEAF Management Workspace
+              <p className="truncate font-display text-sm font-extrabold uppercase tracking-wide text-forest-950">
+                {currentPageTitle}
               </p>
-              <p className="hidden text-xs text-slate-500 sm:block">
-                {user?.role_name || 'Administrator'}
+              <p className="hidden text-[11px] text-slate-500 sm:block">
+                Home &gt; {currentPageTitle}
               </p>
             </div>
           </div>
@@ -232,7 +272,7 @@ export default function AdminLayout() {
               onClick={() => setProfileMenuOpen((prev) => !prev)}
               aria-expanded={profileMenuOpen}
               aria-label="Open account menu"
-              className="flex items-center gap-2.5 rounded-full border border-forest-100 bg-forest-50/70 py-1.5 pl-1.5 pr-3 text-left"
+              className="flex items-center gap-2.5 rounded-full border border-forest-100 bg-forest-50/70 py-1 pl-1.5 pr-3 text-left transition hover:border-forest-300"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 font-display text-xs font-bold text-solar-300">
                 {initials}
@@ -242,7 +282,7 @@ export default function AdminLayout() {
                   {displayName}
                 </span>
                 <span className="block max-w-[140px] truncate text-[11px] text-forest-700">
-                  {user?.role_name || 'Admin'}
+                  {user?.role_name || 'Staff'}
                 </span>
               </span>
               <ChevronDown className="h-4 w-4 text-forest-800" />
@@ -265,7 +305,7 @@ export default function AdminLayout() {
                     <Link
                       to="/admin/settings"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-forest-50"
                     >
                       <User className="h-4 w-4 text-forest-700" />
                       Profile & Security
@@ -273,7 +313,7 @@ export default function AdminLayout() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-red-700"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50"
                     >
                       <LogOut className="h-4 w-4" />
                       Logout
@@ -285,9 +325,16 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">
+        {/* Scrollable Workspace Area */}
+        <main className="min-w-0 flex-1 p-4 sm:p-6 md:overflow-y-auto lg:p-7">
           <Outlet />
         </main>
+
+        {/* Clean Workspace Footer */}
+        <footer className="flex shrink-0 items-center justify-between border-t border-slate-200 bg-white px-4 py-2.5 text-[11px] text-slate-500 sm:px-6">
+          <span>Copyright &copy; {new Date().getFullYear()} Green Energy Access Foundation</span>
+          <span>Version 1.0.0</span>
+        </footer>
       </div>
     </div>
   );
