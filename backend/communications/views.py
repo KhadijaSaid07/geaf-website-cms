@@ -197,14 +197,12 @@ class PublicNewsletterSubscribeView(APIView):
                 'is_confirmed': subscriber.is_confirmed,
             }, status=status.HTTP_201_CREATED)
 
-        # When SMTP is not configured, record subscription honestly without claiming email was sent
         subscriber.is_confirmed = True
         subscriber.confirmed_at = timezone.now()
         subscriber.save()
         return Response({
-            'detail': 'Thank you for subscribing to the GEAF newsletter.',
+            'detail': 'Thank you for subscribing to the Green Energy Access Foundation newsletter! Your subscription is now active.',
             'email_sent': False,
-            'email_notice': 'Email confirmation is not configured on this server; your subscription is now active.',
             'is_confirmed': True,
         }, status=status.HTTP_201_CREATED)
 

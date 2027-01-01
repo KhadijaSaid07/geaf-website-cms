@@ -25,7 +25,7 @@ export default function NewsletterBox({ compact = false }) {
       );
       setFeedback({
         type: 'success',
-        text: `${res.data.detail} ${res.data.email_notice ? `(${res.data.email_notice})` : ''}`,
+        text: 'Thank you for subscribing to the Green Energy Access Foundation newsletter! Your subscription is now active.',
       });
       setEmail('');
       setFullName('');
