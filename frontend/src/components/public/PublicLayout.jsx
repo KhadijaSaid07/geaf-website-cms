@@ -185,7 +185,7 @@ export default function PublicLayout() {
                   </a>
                 </p>
                 <p>
-                  <a href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello GEAF, I would like to inquire about your programs.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline decoration-forest-700 underline-offset-4">
+                  <a href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hello Green Energy Access Foundation! I visited your official website and would like to learn more about your programs and connect with your team. Thank you!')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline decoration-forest-700 underline-offset-4">
                     <MessageCircle className="h-4 w-4 shrink-0 text-solar-400" />
                     <span>WhatsApp: {settings.whatsapp}</span>
                   </a>
