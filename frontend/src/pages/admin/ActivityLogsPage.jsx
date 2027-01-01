@@ -160,6 +160,7 @@ export default function ActivityLogsPage() {
                 <th className="whitespace-nowrap px-4 py-3.5">Administrator</th>
                 <th className="whitespace-nowrap px-4 py-3.5">Action</th>
                 <th className="whitespace-nowrap px-4 py-3.5">Module</th>
+                <th className="whitespace-nowrap px-4 py-3.5">IP Address</th>
                 <th className="px-4 py-3.5">Description</th>
                 <th className="whitespace-nowrap px-4 py-3.5 text-right">Clear</th>
               </tr>
@@ -167,13 +168,13 @@ export default function ActivityLogsPage() {
             <tbody className="divide-y divide-slate-100 bg-white">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
+                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
                     Loading activity logs...
                   </td>
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
+                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
                     <CheckSquare className="mx-auto mb-2 h-8 w-8 text-forest-700/50" />
                     No activity records match your filters.
                   </td>
@@ -204,6 +205,11 @@ export default function ActivityLogsPage() {
                       </td>
                       <td className="px-4 py-3.5 align-top">
                         <code className="rounded bg-slate-100 px-2 py-0.5 text-xs">{r.module}</code>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3.5 align-top">
+                        <code className="rounded bg-forest-50 px-2 py-0.5 font-mono text-xs font-semibold text-forest-900">
+                          {r.ip_address || '-'}
+                        </code>
                       </td>
                       <td className="px-4 py-3.5 align-top text-slate-700">
                         <p>{r.description}</p>

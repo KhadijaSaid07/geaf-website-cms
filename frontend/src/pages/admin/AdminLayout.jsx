@@ -29,6 +29,7 @@ import api from '../../services/api';
 
 const ROUTE_LABELS = {
   '/admin': 'Dashboard',
+  '/admin/notifications': 'Notifications',
   '/admin/programs': 'Programs',
   '/admin/projects': 'Projects',
   '/admin/news': 'News & Updates',
@@ -98,7 +99,10 @@ export default function AdminLayout() {
   const navGroups = [
     {
       topic: 'Menu',
-      items: [{ to: '/admin', label: 'Dashboard', Icon: LayoutDashboard, show: true, end: true }],
+      items: [
+        { to: '/admin', label: 'Dashboard', Icon: LayoutDashboard, show: true, end: true },
+        { to: '/admin/notifications', label: 'Notifications', Icon: Bell, show: true },
+      ],
     },
     {
       topic: 'Content Management',
@@ -322,21 +326,22 @@ export default function AdminLayout() {
                         {notifications.count} alert{notifications.count === 1 ? '' : 's'}
                       </span>
                     </div>
-                    <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+                    <div className="max-h-72 divide-y divide-slate-100 overflow-y-auto">
                       {!notifications.items || notifications.items.length === 0 ? (
                         <p className="px-4 py-6 text-center text-xs text-slate-500">
                           All caught up! No pending notifications right now.
                         </p>
                       ) : (
-                        notifications.items.map((n) => (
+                        notifications.items.slice(0, 6).map((n) => (
                           <button
                             key={n.id}
                             type="button"
                             onClick={() => {
                               setNotifOpen(false);
+                              if (!n.is_read) api.post('/reports/notifications/mark-read/', { ids: [n.id] }).catch(() => {});
                               navigate(n.route);
                             }}
-                            className="block w-full px-4 py-3 text-left transition hover:bg-forest-50/70"
+                            className={`block w-full px-4 py-3 text-left transition hover:bg-forest-50/70 ${!n.is_read ? 'bg-solar-50/30' : ''}`}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-xs font-bold text-forest-950">{n.title}</span>
@@ -348,6 +353,15 @@ export default function AdminLayout() {
                           </button>
                         ))
                       )}
+                    </div>
+                    <div className="border-t border-slate-100 bg-slate-50 p-2 text-center">
+                      <Link
+                        to="/admin/notifications"
+                        onClick={() => setNotifOpen(false)}
+                        className="block rounded-xl py-1.5 text-xs font-bold text-forest-900 transition hover:bg-forest-100"
+                      >
+                        View All Notifications
+                      </Link>
                     </div>
                   </motion.div>
                 )}

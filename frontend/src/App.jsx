@@ -42,6 +42,7 @@ import NewsletterAdminPage from './pages/admin/NewsletterAdminPage';
 import ReportsPage from './pages/admin/ReportsPage';
 import UsersRolesPage from './pages/admin/UsersRolesPage';
 import ActivityLogsPage from './pages/admin/ActivityLogsPage';
+import NotificationsPage from './pages/admin/NotificationsPage';
 import SettingsPage from './pages/admin/SettingsPage';
 
 export default function App() {
@@ -89,6 +90,7 @@ export default function App() {
             }
           >
             <Route index element={<DashboardHomePage />} />
+            <Route path="notifications" element={<NotificationsPage />} />
             <Route
               path="pages"
               element={
