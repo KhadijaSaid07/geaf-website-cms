@@ -122,28 +122,26 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      {/* 1. CINEMATIC FULL-SCREEN HERO WITH KEN BURNS MOTION & WORD ANIMATION */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-forest-950 pt-24 text-white">
-        {/* Moving Hero Background Picture */}
+      {/* 1. COMPACT, BALANCED HERO WITH KEN BURNS MOTION & WORD ANIMATION (ZERO WASTED SPACE) */}
+      <section className="relative overflow-hidden bg-forest-950 text-white">
         <motion.div
-          initial={{ scale: 1.08, opacity: 0.4 }}
-          animate={{ scale: [1.02, 1.1, 1.02], opacity: 0.48 }}
+          initial={{ scale: 1.06, opacity: 0.4 }}
+          animate={{ scale: [1.02, 1.09, 1.02], opacity: 0.48 }}
           transition={{ duration: 22, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/75 to-forest-900/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/30" />
 
-        {/* Subtle Animated Ambient Glow */}
         <motion.div
           animate={{ opacity: [0.18, 0.32, 0.18], scale: [1, 1.12, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-solar-400/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-solar-400/20 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -693,32 +691,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. REDESIGNED GET INVOLVED SHOWCASE SECTION */}
-      <section className="relative overflow-hidden bg-forest-950 py-24 text-white">
-        <div className="absolute inset-0">
-          <MotionPicture
-            src={CURATED_IMAGES.ctaForest}
-            alt="Protecting nature and empowering communities"
-            className="h-full w-full opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-950/90 via-forest-950/85 to-forest-950" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 7. LIGHT & DISTINCT GET INVOLVED SECTION (clearly separated from dark Footer) */}
+      <section className="border-t border-forest-100 bg-gradient-to-b from-forest-50 via-emerald-50/40 to-forest-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInSection className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-solar-400/40 bg-solar-400/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-solar-300 backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-forest-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-forest-800 shadow-xs">
+              <Sparkles className="h-3.5 w-3.5 text-solar-500" />
               Get Involved With GEAF
             </span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-5xl">
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-forest-950 sm:text-4xl">
               {sections.cta_heading || 'Join Us in Powering Communities and Protecting Nature'}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-forest-100/90 sm:text-lg">
+            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
               {sections.cta_body ||
                 'Every pair of hands, every voice, and every partnership accelerates clean energy and environmental stewardship in Zanzibar. Apply online in minutes - no account required.'}
             </p>
           </FadeInSection>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
                 title: 'Volunteer With Us',
@@ -734,7 +724,7 @@ export default function HomePage() {
                 cta: 'Apply for Membership',
                 to: '/get-involved?tab=membership',
                 Icon: UserPlus,
-                accent: 'bg-emerald-400 text-forest-950',
+                accent: 'bg-forest-900 text-solar-300',
               },
               {
                 title: 'Partner With GEAF',
@@ -742,22 +732,22 @@ export default function HomePage() {
                 cta: 'Submit Partnership Inquiry',
                 to: '/get-involved?tab=partnership',
                 Icon: Handshake,
-                accent: 'bg-white text-forest-950',
+                accent: 'bg-emerald-700 text-white',
               },
             ].map(({ title, desc, cta, to, Icon, accent }, idx) => (
               <FadeInSection key={title} delay={idx * 0.08}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/10 p-7 backdrop-blur-md">
+                <div className="flex h-full flex-col justify-between rounded-3xl border border-forest-100 bg-white p-7 shadow-soft">
                   <div>
-                    <div className={`inline-flex rounded-2xl p-3.5 shadow-md ${accent}`}>
+                    <div className={`inline-flex rounded-2xl p-3.5 shadow-sm ${accent}`}>
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-5 font-display text-2xl font-extrabold text-white">{title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-forest-100/90">{desc}</p>
+                    <h3 className="mt-5 font-display text-xl font-extrabold text-forest-950">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
                   </div>
-                  <div className="mt-7">
+                  <div className="mt-6">
                     <Link
                       to={to}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-solar-400 px-5 py-3 text-sm font-bold text-forest-950 shadow-md"
+                      className="btn-primary w-full rounded-full py-3"
                     >
                       {cta}
                       <ArrowRight className="h-4 w-4" />
