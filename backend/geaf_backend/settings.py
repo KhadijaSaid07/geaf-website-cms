@@ -17,7 +17,10 @@ DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    for h in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        'localhost,127.0.0.1,greanenergyaccess.onrender.com,.onrender.com',
+    ).split(',')
     if h.strip()
 ]
 
@@ -146,12 +149,15 @@ GEAF_LOGO_PATH = PROJECT_ROOT / 'logo.png'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # CORS & CSRF
-FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
-CORS_ALLOWED_ORIGINS = [
-    o.strip()
-    for o in os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',')
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'https://greenenergyaccessfoundation.vercel.app').rstrip('/')
+CORS_ALLOWED_ORIGINS = list({
+    o.strip().rstrip('/')
+    for o in os.getenv(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173,https://greenenergyaccessfoundation.vercel.app',
+    ).split(',')
     if o.strip()
-]
+} | ({FRONTEND_URL} if FRONTEND_URL else set()))
 CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS = ['Content-Disposition']
 CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS

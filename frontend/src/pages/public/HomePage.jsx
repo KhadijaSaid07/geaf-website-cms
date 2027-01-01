@@ -556,23 +556,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. TRANSPARENT VERIFIED IMPACT */}
-      <section className="bg-forest-900 py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInSection>
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-solar-300">
-                Community Impact
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold sm:text-4xl">
-                Transparent, Verified Progress
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-forest-100/90 sm:text-base">
-                {settings.impact_summary}
-              </p>
-            </div>
+      {/* 5. TRANSPARENT VERIFIED IMPACT (hidden until verified impact metrics are enabled in Settings) */}
+      {settings.impact_verified && Array.isArray(settings.impact_metrics) && settings.impact_metrics.length > 0 && (
+        <section className="bg-forest-900 py-16 text-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <FadeInSection>
+              <div className="mx-auto max-w-3xl text-center">
+                <span className="text-xs font-bold uppercase tracking-widest text-solar-300">
+                  Community Impact
+                </span>
+                <h2 className="mt-2 font-display text-2xl font-extrabold sm:text-4xl">
+                  Transparent, Verified Progress
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-forest-100/90 sm:text-base">
+                  {settings.impact_summary}
+                </p>
+              </div>
 
-            {settings.impact_verified && Array.isArray(settings.impact_metrics) && settings.impact_metrics.length > 0 ? (
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {settings.impact_metrics.map((metric, idx) => (
                   <div
@@ -586,14 +586,10 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="mx-auto mt-7 max-w-2xl rounded-2xl border border-forest-700 bg-forest-950/60 p-5 text-center text-xs text-forest-200">
-                GEAF publishes only verified organizational statistics. Administrators can enable and update verified impact figures in Settings.
-              </div>
-            )}
-          </FadeInSection>
-        </div>
-      </section>
+            </FadeInSection>
+          </div>
+        </section>
+      )}
 
       {/* 6. LATEST NEWS & UPCOMING EVENTS */}
       <section className="bg-white py-20 sm:py-24">

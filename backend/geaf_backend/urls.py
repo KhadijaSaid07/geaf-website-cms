@@ -23,6 +23,7 @@ def health_check(request):
 
 
 urlpatterns = [
+    path('', health_check, name='api-root'),
     path('django-admin/', admin.site.urls),
     path('api/health/', health_check, name='api-health'),
     # OpenAPI / Swagger Documentation
