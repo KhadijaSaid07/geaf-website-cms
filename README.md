@@ -1,5 +1,9 @@
 # Green Energy Access Foundation (GEAF) - Official Website & Content Management System
 
+**Live Website:** [https://greenenergyaccessfoundation.vercel.app/](https://greenenergyaccessfoundation.vercel.app/)  
+**Live Backend API:** [https://greanenergyaccess.onrender.com/api/](https://greanenergyaccess.onrender.com/api/)  
+**Live Swagger Docs:** [https://greanenergyaccess.onrender.com/api/docs/](https://greanenergyaccess.onrender.com/api/docs/)  
+
 **Slogan:** Powering Communities, Protecting Nature.  
 **Location:** Bububu, Zanzibar, Tanzania  
 **Email:** greenenergyaccessfoundation@gmail.com  
@@ -62,6 +66,7 @@ This repository contains the complete Official Website and Content Management Sy
 | Route | Access Role / Permission |
 | :--- | :--- |
 | `/admin` | Dashboard Overview & Real-Time Statistics (All Authenticated Roles) |
+| `/admin/notifications` | Notifications Center (Mark as Read & Delete One or More) |
 | `/admin/pages` | Website Pages Manager (`manage_pages`) |
 | `/admin/programs` | Programs Manager (`manage_programs`) |
 | `/admin/projects` | Projects Manager (`manage_projects`) |
