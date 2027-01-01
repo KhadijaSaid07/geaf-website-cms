@@ -7,7 +7,6 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  Download,
   FileBarChart2,
   FolderKanban,
   Handshake,
@@ -19,10 +18,9 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
-import api, { extractErrorMessage } from '../../services/api';
+import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import StatusBadge from '../../components/common/StatusBadge';
-import ToastBanner from '../../components/common/ToastBanner';
 
 function StatCard({ label, value, subtitle, Icon, badgeBg = 'bg-forest-100 text-forest-800', to }) {
   const content = (
@@ -63,8 +61,6 @@ export default function DashboardHomePage() {
   const { user, isSuperAdmin } = useAuth();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [downloadingPdf, setDownloadingPdf] = useState(false);
-  const [banner, setBanner] = useState(null);
 
   useEffect(() => {
     api
@@ -73,48 +69,6 @@ export default function DashboardHomePage() {
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
-
-  const handleQuickPdfDownload = async () => {
-    setBanner(null);
-    setDownloadingPdf(true);
-    try {
-      const category = isSuperAdmin
-        ? 'all'
-        : user?.role_code === 'content_admin'
-        ? 'programs_projects'
-        : 'applications';
-      const res = await api.get('/reports/pdf/', {
-        params: { category, period: 'all' },
-        responseType: 'blob',
-      });
-      const blob = new Blob([res.data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `GEAF_${category}_report.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => window.URL.revokeObjectURL(url), 1500);
-      setBanner({ type: 'success', text: 'PDF report downloaded successfully!' });
-    } catch (err) {
-      let msg = 'Unable to download PDF report. Please check your backend connection.';
-      if (err?.response?.data instanceof Blob) {
-        try {
-          const text = await err.response.data.text();
-          const parsed = JSON.parse(text);
-          if (parsed.detail) msg = parsed.detail;
-        } catch {
-          // keep fallback
-        }
-      } else {
-        msg = extractErrorMessage(err, msg);
-      }
-      setBanner({ type: 'error', text: msg });
-    } finally {
-      setDownloadingPdf(false);
-    }
-  };
 
   const firstName = user?.first_name || user?.username || 'Leader';
   const roleCode = user?.role_code;
@@ -150,27 +104,23 @@ export default function DashboardHomePage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              disabled={downloadingPdf}
-              onClick={handleQuickPdfDownload}
-              className="inline-flex items-center gap-2 rounded-full bg-solar-400 px-5 py-2.5 text-sm font-bold text-forest-950 shadow-md transition hover:bg-solar-300 disabled:opacity-60"
-            >
-              <Download className="h-4 w-4" />
-              {downloadingPdf ? 'Generating PDF...' : 'Download PDF Report'}
-            </button>
             <Link
               to="/admin/reports"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full bg-solar-400 px-5 py-2.5 text-sm font-bold text-forest-950 shadow-md transition hover:bg-solar-300"
             >
               <FileBarChart2 className="h-4 w-4" />
-              View All Reports
+              Open Reports Center
+            </Link>
+            <Link
+              to={roleCode === 'communication_admin' ? '/admin/applications' : '/admin/projects'}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+              <ArrowRight className="h-4 w-4" />
+              {roleCode === 'communication_admin' ? 'Review Applications' : 'Manage Projects'}
             </Link>
           </div>
         </div>
       </motion.section>
-
-      {banner && <ToastBanner type={banner.type} message={banner.text} onClose={() => setBanner(null)} />}
 
       {loading ? (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
