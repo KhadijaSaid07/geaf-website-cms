@@ -294,20 +294,28 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-              <h3 className="font-display text-base font-bold text-forest-950">Location Map</h3>
-              {settings.google_maps_confirmed && settings.google_maps_embed_url ? (
-                <iframe
-                  title="GEAF Location Map"
-                  src={settings.google_maps_embed_url}
-                  className="mt-3 h-60 w-full rounded-2xl border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              ) : (
-                <div className="mt-3 rounded-2xl border border-dashed border-forest-200 bg-forest-50/60 p-5 text-xs leading-relaxed text-slate-600">
-                  <strong>{settings.location}</strong> - Interactive Google Maps embed will appear here once exact coordinates are confirmed by GEAF in Website Settings.
-                </div>
-              )}
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-base font-bold text-forest-950">Location Map</h3>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location || 'Bububu, Zanzibar, Tanzania')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-bold text-forest-800 underline"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+              <iframe
+                title="Green Energy Access Foundation - Bububu, Zanzibar, Tanzania"
+                src={
+                  settings.google_maps_embed_url ||
+                  'https://www.google.com/maps?q=Bububu,+Zanzibar,+Tanzania&output=embed'
+                }
+                className="mt-3 h-64 w-full rounded-2xl border-0"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </FadeInSection>
         </div>
