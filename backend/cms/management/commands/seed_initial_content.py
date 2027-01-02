@@ -70,7 +70,7 @@ DEFAULT_PROGRAMS = [
         'title': 'Youth Empowerment',
         'slug': 'youth-empowerment',
         'display_order': 4,
-        'image_url': 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+        'image_url': 'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400',
         'summary': 'Equipping young people with green skills, leadership, and opportunities in sustainability.',
         'description': (
             'The Youth Empowerment program engages young people as leaders and innovators in renewable '

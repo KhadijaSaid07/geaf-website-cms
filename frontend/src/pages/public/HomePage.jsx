@@ -33,7 +33,6 @@ import {
 } from '../../components/common/MotionPrimitives';
 import StatusBadge from '../../components/common/StatusBadge';
 import logoImg from '../../assets/logo.png';
-import youthEmpowermentImg from '../../assets/youth-empowerment.jpg';
 
 const PROGRAM_ICONS = {
   'green-energy': Sun,
@@ -42,7 +41,8 @@ const PROGRAM_ICONS = {
   'youth-empowerment': Users,
 };
 
-const MODEST_YOUTH_IMAGE = youthEmpowermentImg;
+const MODEST_YOUTH_IMAGE =
+  'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400';
 
 function resolveSafeImage(url, fallback) {
   if (!url) return fallback;

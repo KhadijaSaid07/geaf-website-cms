@@ -94,7 +94,7 @@ export default function ContactPage() {
               Get in Touch
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              <AnimatedWords text="Contact Us" />
+              <AnimatedWords text="Contact Us" trigger="mount" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
               Have a question, partnership idea, or community initiative to discuss? Connect directly with Green Energy Access Foundation (GEAF) in Bububu, Zanzibar, Tanzania.

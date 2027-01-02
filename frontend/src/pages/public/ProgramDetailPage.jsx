@@ -2,8 +2,24 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import api from '../../services/api';
-import { PageTransition } from '../../components/common/MotionPrimitives';
+import { AnimatedWords, MotionPicture, PageTransition } from '../../components/common/MotionPrimitives';
 import StatusBadge from '../../components/common/StatusBadge';
+
+const MODEST_YOUTH_IMAGE =
+  'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400';
+
+function resolveProgramHero(url) {
+  if (!url) return '';
+  if (
+    url.includes('1529156069898') ||
+    url.includes('1488521787991') ||
+    url.includes('1531482615713') ||
+    url.includes('1522071820081')
+  ) {
+    return MODEST_YOUTH_IMAGE;
+  }
+  return url;
+}
 
 export default function ProgramDetailPage() {
   const { slug } = useParams();
@@ -37,18 +53,24 @@ export default function ProgramDetailPage() {
 
   return (
     <PageTransition>
-      <section className="relative bg-forest-950 py-16 text-white">
+      <section className="relative overflow-hidden bg-forest-950 py-16 text-white">
         {program.resolved_image && (
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-25"
-            style={{ backgroundImage: `url(${program.resolved_image})` }}
-          />
+          <div className="absolute inset-0">
+            <MotionPicture
+              src={resolveProgramHero(program.resolved_image)}
+              alt={program.title}
+              className="h-full w-full opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/75 to-forest-900/60" />
+          </div>
         )}
-        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-sm text-solar-300 hover:underline">
             <ArrowLeft className="h-4 w-4" /> All Programs
           </Link>
-          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-5xl">{program.title}</h1>
+          <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-5xl">
+            <AnimatedWords text={program.title} trigger="mount" />
+          </h1>
           <p className="mt-3 text-base text-forest-100">{program.summary}</p>
         </div>
       </section>

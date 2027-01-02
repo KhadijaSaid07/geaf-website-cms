@@ -4,10 +4,26 @@ import { ArrowRight, CheckCircle2, Compass, Leaf, Sun, TreePine, Users } from 'l
 import api from '../../services/api';
 import {
   AnimatedWords,
-  FadeInSection,
+  HoverLiftCard,
   MotionPicture,
   PageTransition,
 } from '../../components/common/MotionPrimitives';
+
+const MODEST_YOUTH_IMAGE =
+  'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400';
+
+function resolveProgramImage(url) {
+  if (!url) return 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80';
+  if (
+    url.includes('1529156069898') ||
+    url.includes('1488521787991') ||
+    url.includes('1531482615713') ||
+    url.includes('1522071820081')
+  ) {
+    return MODEST_YOUTH_IMAGE;
+  }
+  return url;
+}
 
 const PROGRAM_ICONS = {
   'green-energy': Sun,
@@ -44,7 +60,7 @@ export default function ProgramsPage() {
             What We Do
           </span>
           <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-5xl">
-            <AnimatedWords text="Our Programs" />
+            <AnimatedWords text="Our Programs" trigger="mount" />
           </h1>
           <p className="mt-3 max-w-2xl text-base text-forest-100">
             GEAF drives community sustainability across four main program areas: Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.
@@ -60,14 +76,11 @@ export default function ProgramsPage() {
             const Icon = PROGRAM_ICONS[program.slug] || Leaf;
             const reversed = idx % 2 === 1;
             return (
-              <FadeInSection key={program.id} delay={idx * 0.08}>
-                <div className="grid overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200/80 lg:grid-cols-12">
+              <HoverLiftCard key={program.id}>
+                <div className="group grid overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200/80 transition hover:ring-forest-300 lg:grid-cols-12">
                   <div className={`relative min-h-[280px] lg:col-span-5 ${reversed ? 'lg:order-2' : ''}`}>
                     <MotionPicture
-                      src={
-                        program.resolved_image ||
-                        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80'
-                      }
+                      src={resolveProgramImage(program.resolved_image)}
                       alt={program.title}
                       className="h-full w-full"
                     />
@@ -109,12 +122,12 @@ export default function ProgramsPage() {
                     <div className="mt-7">
                       <Link to={`/programs/${program.slug}`} className="btn-primary rounded-full px-6 py-2.5">
                         View Program Details
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </Link>
                     </div>
                   </div>
                 </div>
-              </FadeInSection>
+              </HoverLiftCard>
             );
           })
         )}

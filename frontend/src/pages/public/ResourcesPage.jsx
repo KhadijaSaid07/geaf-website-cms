@@ -14,6 +14,7 @@ import api from '../../services/api';
 import {
   AnimatedWords,
   FadeInSection,
+  HoverLiftCard,
   MotionPicture,
   PageTransition,
 } from '../../components/common/MotionPrimitives';
@@ -82,7 +83,7 @@ export default function ResourcesPage() {
               Knowledge Hub
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              <AnimatedWords text="Resources & Publications" />
+              <AnimatedWords text="Resources & Publications" trigger="mount" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
               Access official GEAF reports, research publications, policy documents, photo stories, and educational videos supporting sustainable communities.
@@ -101,10 +102,10 @@ export default function ResourcesPage() {
                   key={c.value}
                   type="button"
                   onClick={() => setCategory(c.value)}
-                  className={`rounded-full px-4 py-2 text-xs font-bold ${
+                  className={`rounded-full px-4 py-2 text-xs font-bold transition duration-200 ${
                     category === c.value
                       ? 'bg-forest-900 text-white shadow-sm'
-                      : 'bg-forest-50 text-forest-900'
+                      : 'bg-forest-50 text-forest-900 hover:bg-forest-100'
                   }`}
                 >
                   {c.label}
@@ -161,7 +162,7 @@ export default function ResourcesPage() {
           </FadeInSection>
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {resources.map((item, idx) => {
+            {resources.map((item) => {
               const Icon =
                 item.category === 'photo'
                   ? ImageIcon
@@ -169,8 +170,8 @@ export default function ResourcesPage() {
                   ? Film
                   : FileText;
               return (
-                <FadeInSection key={item.id} delay={idx * 0.06}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+                <HoverLiftCard key={item.id}>
+                  <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft transition hover:border-forest-300 hover:shadow-lg">
                     {item.resolved_thumbnail ? (
                       <MotionPicture
                         src={item.resolved_thumbnail}
@@ -217,7 +218,7 @@ export default function ResourcesPage() {
                       )}
                     </div>
                   </article>
-                </FadeInSection>
+                </HoverLiftCard>
               );
             })}
           </div>

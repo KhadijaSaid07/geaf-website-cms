@@ -2,7 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Copy, Handshake, HeartHandshake, Search, Send, Sparkles, UserPlus } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
-import { AnimatedWords, MotionPicture, PageTransition } from '../../components/common/MotionPrimitives';
+import {
+  AnimatedWords,
+  FadeInSection,
+  MotionPicture,
+  PageTransition,
+} from '../../components/common/MotionPrimitives';
 import ToastBanner from '../../components/common/ToastBanner';
 import StatusBadge from '../../components/common/StatusBadge';
 
@@ -124,7 +129,7 @@ export default function GetInvolvedPage() {
       <section className="relative flex min-h-[50vh] items-center overflow-hidden bg-forest-950 py-20 text-white">
         <div className="absolute inset-0">
           <MotionPicture
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85"
+            src="https://images.pexels.com/photos/8121702/pexels-photo-8121702.jpeg?auto=compress&cs=tinysrgb&w=1600"
             alt="Get involved with GEAF youth and community action"
             className="h-full w-full opacity-35"
           />
@@ -138,7 +143,7 @@ export default function GetInvolvedPage() {
               Participate
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              <AnimatedWords text="Get Involved With GEAF" />
+              <AnimatedWords text="Get Involved With GEAF" trigger="mount" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
               Volunteer, become a member, or submit a partnership inquiry. No visitor account is required - you will receive a unique reference number upon submission.
@@ -148,6 +153,7 @@ export default function GetInvolvedPage() {
       </section>
 
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <FadeInSection>
         {/* Tabs */}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {TABS.map(({ id, label, Icon }) => (
@@ -477,6 +483,7 @@ export default function GetInvolvedPage() {
             </div>
           )}
         </div>
+        </FadeInSection>
       </div>
     </PageTransition>
   );

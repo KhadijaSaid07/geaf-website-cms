@@ -17,15 +17,17 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 import {
   AnimatedWords,
   FadeInSection,
+  HoverLiftCard,
   MotionPicture,
   PageTransition,
+  ParallaxImage,
 } from '../../components/common/MotionPrimitives';
 
 const ABOUT_IMAGES = {
   hero: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1800&q=85',
   solarCommunity: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
   forestProtection: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
-  youthAction: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+  youthAction: 'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400',
 };
 
 export default function AboutPage() {
@@ -72,7 +74,7 @@ export default function AboutPage() {
               About GEAF
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              <AnimatedWords text={page?.title || settings.organization_name} />
+              <AnimatedWords text={page?.title || settings.organization_name} trigger="mount" />
             </h1>
             <p className="mt-4 font-display text-lg font-semibold text-solar-300 sm:text-xl">
               {settings.slogan}
@@ -102,12 +104,17 @@ export default function AboutPage() {
                       <Leaf className="h-3.5 w-3.5" /> Who We Are
                     </span>
                     <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-950">
-                      Organization Introduction
+                      <AnimatedWords text="Organization Introduction" trigger="inView" />
                     </h2>
+                    <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-forest-200 bg-forest-50 px-3.5 py-1 text-xs font-bold text-forest-800">
+                      <span>Founded: April 2025</span>
+                      <span>-</span>
+                      <span>Bububu, Zanzibar, Tanzania</span>
+                    </div>
                     <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-slate-600">
                       {cleanText(
                         sections.introduction,
-                        'Green Energy Access Foundation (GEAF) operates from Bububu, Zanzibar, Tanzania across Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'
+                        'Founded in April 2025 in Bububu, Zanzibar, Tanzania, Green Energy Access Foundation (GEAF) operates across Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'
                       )}
                     </p>
                   </div>
@@ -115,10 +122,11 @@ export default function AboutPage() {
 
                 <div className="grid grid-cols-12 gap-4 lg:col-span-6">
                   <div className="col-span-7">
-                    <MotionPicture
+                    <ParallaxImage
                       src={ABOUT_IMAGES.solarCommunity}
                       alt="Clean solar energy for communities"
                       className="h-72 rounded-3xl shadow-xl sm:h-96"
+                      offset={22}
                     />
                   </div>
                   <div className="col-span-5 flex flex-col gap-4 pt-6">
@@ -140,9 +148,9 @@ export default function AboutPage() {
             </FadeInSection>
 
             {/* Mission & Vision Visual Cards */}
-            <FadeInSection>
-              <div className="grid gap-6 lg:grid-cols-2">
-                <div className="relative overflow-hidden rounded-3xl bg-forest-950 p-8 text-white shadow-xl sm:p-10">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <HoverLiftCard>
+                <div className="relative h-full overflow-hidden rounded-3xl bg-forest-950 p-8 text-white shadow-xl sm:p-10">
                   <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-solar-400/15 blur-2xl" />
                   <div className="relative z-10">
                     <div className="inline-flex rounded-2xl bg-solar-400 p-3 text-forest-950 shadow-md">
@@ -157,8 +165,10 @@ export default function AboutPage() {
                     </p>
                   </div>
                 </div>
+              </HoverLiftCard>
 
-                <div className="relative overflow-hidden rounded-3xl border border-forest-200 bg-gradient-to-br from-forest-50 via-white to-solar-50/40 p-8 shadow-xl sm:p-10">
+              <HoverLiftCard>
+                <div className="relative h-full overflow-hidden rounded-3xl border border-forest-200 bg-gradient-to-br from-forest-50 via-white to-solar-50/40 p-8 shadow-xl sm:p-10">
                   <div className="relative z-10">
                     <div className="inline-flex rounded-2xl bg-forest-900 p-3 text-solar-300 shadow-md">
                       <Eye className="h-6 w-6" />
@@ -174,8 +184,8 @@ export default function AboutPage() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </FadeInSection>
+              </HoverLiftCard>
+            </div>
 
             {/* Core Values & Objectives */}
             <FadeInSection>

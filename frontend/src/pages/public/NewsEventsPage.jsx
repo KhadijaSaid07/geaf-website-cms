@@ -5,6 +5,7 @@ import api from '../../services/api';
 import {
   AnimatedWords,
   FadeInSection,
+  HoverLiftCard,
   MotionPicture,
   PageTransition,
 } from '../../components/common/MotionPrimitives';
@@ -53,7 +54,7 @@ export default function NewsEventsPage() {
               Stories & Gatherings
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              <AnimatedWords text="News & Community Events" />
+              <AnimatedWords text="News & Community Events" trigger="mount" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
               Stay informed with official GEAF announcements, community stories, upcoming green workshops, and past event highlights.
@@ -74,10 +75,10 @@ export default function NewsEventsPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-5 py-2.5 text-sm font-bold ${
+              className={`rounded-full px-5 py-2.5 text-sm font-bold transition duration-200 ${
                 tab === t.id
                   ? 'bg-forest-900 text-white shadow-sm'
-                  : 'bg-forest-50 text-forest-900'
+                  : 'bg-forest-50 text-forest-900 hover:bg-forest-100'
               }`}
             >
               {t.label}
@@ -115,9 +116,9 @@ export default function NewsEventsPage() {
             </FadeInSection>
           ) : (
             <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {news.map((item, idx) => (
-                <FadeInSection key={item.id} delay={idx * 0.06}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80">
+              {news.map((item) => (
+                <HoverLiftCard key={item.id}>
+                  <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80 transition hover:ring-forest-300">
                     <div className="relative h-48 bg-forest-950">
                       <MotionPicture
                         src={item.resolved_image || NEWS_HERO}
@@ -138,13 +139,13 @@ export default function NewsEventsPage() {
                       </p>
                       <Link
                         to={`/news/${item.slug}`}
-                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-800"
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-800 hover:text-forest-950"
                       >
                         Read Full Story <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
                   </article>
-                </FadeInSection>
+                </HoverLiftCard>
               ))}
             </div>
           )
@@ -168,9 +169,9 @@ export default function NewsEventsPage() {
             }
             return (
               <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-                {list.map((ev, idx) => (
-                  <FadeInSection key={ev.id} delay={idx * 0.06}>
-                    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80">
+                {list.map((ev) => (
+                  <HoverLiftCard key={ev.id}>
+                    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80 transition hover:ring-forest-300">
                       <div className="relative h-48 bg-forest-950">
                         <MotionPicture
                           src={ev.resolved_image || NEWS_HERO}
@@ -197,13 +198,13 @@ export default function NewsEventsPage() {
                         </p>
                         <Link
                           to={`/events/${ev.slug}`}
-                          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-800"
+                          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-800 hover:text-forest-950"
                         >
                           Event Details <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </article>
-                  </FadeInSection>
+                  </HoverLiftCard>
                 ))}
               </div>
             );
