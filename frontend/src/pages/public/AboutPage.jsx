@@ -27,7 +27,7 @@ const ABOUT_IMAGES = {
   hero: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1800&q=85',
   solarCommunity: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
   forestProtection: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
-  youthAction: 'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400',
+  youthAction: 'https://images.pexels.com/photos/6281977/pexels-photo-6281977.jpeg?auto=compress&cs=tinysrgb&w=1400',
 };
 
 export default function AboutPage() {
@@ -98,24 +98,30 @@ export default function AboutPage() {
             {/* Editorial Story & Background Split */}
             <FadeInSection>
               <div className="grid items-center gap-10 lg:grid-cols-12">
-                <div className="space-y-6 lg:col-span-6">
+                <div className="space-y-5 lg:col-span-6">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-forest-200 bg-forest-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
                       <Leaf className="h-3.5 w-3.5" /> Who We Are
                     </span>
-                    <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-950">
+                    <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-forest-950 sm:text-4xl">
                       <AnimatedWords text="Organization Introduction" trigger="inView" />
                     </h2>
-                    <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-forest-200 bg-forest-50 px-3.5 py-1 text-xs font-bold text-forest-800">
-                      <span>Founded: April 2025</span>
-                      <span>-</span>
-                      <span>Bububu, Zanzibar, Tanzania</span>
+                    <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center rounded-full bg-forest-900 px-3.5 py-1 text-xs font-bold text-solar-300">
+                        Founded: April 2025
+                      </span>
+                      <span className="inline-flex items-center rounded-full border border-forest-200 bg-forest-50 px-3.5 py-1 text-xs font-bold text-forest-900">
+                        Bububu, Zanzibar, Tanzania
+                      </span>
                     </div>
-                    <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-slate-600">
+                    <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-slate-600">
                       {cleanText(
                         sections.introduction,
-                        'Founded in April 2025 in Bububu, Zanzibar, Tanzania, Green Energy Access Foundation (GEAF) operates across Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'
+                        'Founded in April 2025 in Bububu, Zanzibar, Tanzania, Green Energy Access Foundation (GEAF) is dedicated to advancing sustainable community development across four core program areas: Green Energy, Climate Change, Environmental Conservation, and Youth Empowerment.'
                       )}
+                    </p>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">
+                      Guided by our slogan, <strong className="text-forest-950">Powering Communities, Protecting Nature</strong>, GEAF brings together local residents, students, young leaders, and partner organizations to promote clean renewable energy access, practical climate resilience, forest and ecosystem protection, and green leadership opportunities for youth across Zanzibar.
                     </p>
                   </div>
                 </div>
