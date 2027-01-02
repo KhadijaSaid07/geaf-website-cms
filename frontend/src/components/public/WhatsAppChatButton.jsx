@@ -19,7 +19,9 @@ export default function WhatsAppChatButton() {
       aria-label="Chat with Green Energy Access Foundation on WhatsApp"
       initial={{ opacity: 0, scale: 0.85, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.4 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.45, delay: 0.35 }}
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-xl ring-4 ring-emerald-500/25 transition duration-200 hover:bg-emerald-700 sm:bottom-6 sm:right-6 sm:px-5"
     >
       <span className="relative flex h-5 w-5 items-center justify-center">

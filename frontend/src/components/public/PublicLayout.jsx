@@ -54,7 +54,7 @@ export default function PublicLayout() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? 'bg-forest-900 font-semibold text-white shadow-xs'
                       : 'text-slate-700 hover:bg-white hover:text-forest-950'
@@ -70,7 +70,7 @@ export default function PublicLayout() {
           <div className="hidden items-center gap-2.5 lg:flex">
             <Link
               to="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-solar-400 px-5 py-2 text-sm font-bold text-forest-950 shadow-sm transition hover:bg-solar-300"
+              className="inline-flex items-center gap-2 rounded-full bg-solar-400 px-5 py-2 text-sm font-bold text-forest-950 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-solar-300"
             >
               <LogIn className="h-4 w-4" />
               Login
@@ -82,7 +82,7 @@ export default function PublicLayout() {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-xl border border-forest-200 bg-forest-50 p-2 text-forest-950 lg:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-forest-200 bg-forest-50 p-2 text-forest-950 transition hover:bg-forest-100 lg:hidden"
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -115,8 +115,8 @@ export default function PublicLayout() {
                     end={item.to === '/'}
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-xl px-4 py-2.5 text-sm font-medium ${
-                        isActive ? 'bg-forest-900 text-white' : 'text-slate-700'
+                      `block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                        isActive ? 'bg-forest-900 text-white' : 'text-slate-700 hover:bg-forest-50'
                       }`
                     }
                   >
@@ -127,7 +127,7 @@ export default function PublicLayout() {
                   <Link
                     to="/login"
                     onClick={() => setMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-solar-400 px-4 py-2.5 text-sm font-bold text-forest-950"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-solar-400 px-4 py-2.5 text-sm font-bold text-forest-950 transition hover:bg-solar-300"
                   >
                     <LogIn className="h-4 w-4" />
                     Login
@@ -157,7 +157,7 @@ export default function PublicLayout() {
                   to="/contact"
                   title={settings.location}
                   aria-label="Office Location"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition duration-200 hover:-translate-y-0.5 hover:bg-forest-800"
                 >
                   <MapPin className="h-4 w-4" />
                 </Link>
@@ -165,7 +165,7 @@ export default function PublicLayout() {
                   href={`mailto:${settings.email}`}
                   title={settings.email}
                   aria-label="Send Email"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition duration-200 hover:-translate-y-0.5 hover:bg-forest-800"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -175,7 +175,7 @@ export default function PublicLayout() {
                   rel="noreferrer"
                   title={`WhatsApp ${settings.whatsapp}`}
                   aria-label="WhatsApp Chat"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition duration-200 hover:-translate-y-0.5 hover:bg-forest-800"
                 >
                   <MessageCircle className="h-4 w-4" />
                 </a>
@@ -185,7 +185,7 @@ export default function PublicLayout() {
                   rel="noreferrer"
                   title={`Instagram ${settings.instagram}`}
                   aria-label="Instagram"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition hover:bg-forest-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-800 bg-forest-900 text-solar-400 transition duration-200 hover:-translate-y-0.5 hover:bg-forest-800"
                 >
                   <Instagram className="h-4 w-4" />
                 </a>
@@ -194,7 +194,7 @@ export default function PublicLayout() {
               {/* Compact Quick Links */}
               <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-forest-200">
                 {NAV_LINKS.slice(1).map((item) => (
-                  <Link key={item.to} to={item.to} className="hover:text-solar-300">
+                  <Link key={item.to} to={item.to} className="transition hover:text-solar-300">
                     {item.label}
                   </Link>
                 ))}
@@ -210,10 +210,10 @@ export default function PublicLayout() {
           <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-forest-800 pt-5 text-xs text-forest-300 sm:flex-row">
             <p>&copy; {new Date().getFullYear()} {settings.organization_name}.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/terms-of-service" className="text-forest-200 hover:text-solar-300">
+              <Link to="/terms-of-service" className="text-forest-200 transition hover:text-solar-300">
                 Terms of Service
               </Link>
-              <Link to="/privacy-policy" className="text-forest-200 hover:text-solar-300">
+              <Link to="/privacy-policy" className="text-forest-200 transition hover:text-solar-300">
                 Privacy Policy
               </Link>
               <Link

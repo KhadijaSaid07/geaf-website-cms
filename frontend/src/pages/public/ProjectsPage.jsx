@@ -60,7 +60,7 @@ export default function ProjectsPage() {
               Action on the Ground
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              <AnimatedWords text="Our Community Projects" />
+              <AnimatedWords text="Our Community Projects" trigger="mount" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
               Track planned, ongoing, and completed GEAF initiatives powering clean energy access, climate resilience, environmental conservation, and youth leadership.
@@ -151,7 +151,7 @@ export default function ProjectsPage() {
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((proj, idx) => (
               <FadeInSection key={proj.id} delay={idx * 0.07}>
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80">
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
                   <div className="relative h-52 bg-forest-950">
                     <MotionPicture
                       src={proj.resolved_image || PROJECTS_HERO}
