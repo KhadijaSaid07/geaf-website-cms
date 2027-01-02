@@ -33,6 +33,7 @@ import {
 } from '../../components/common/MotionPrimitives';
 import StatusBadge from '../../components/common/StatusBadge';
 import logoImg from '../../assets/logo.png';
+import youthEmpowermentTzImg from '../../assets/youth-empowerment-tz.jpg';
 
 const PROGRAM_ICONS = {
   'green-energy': Sun,
@@ -41,8 +42,7 @@ const PROGRAM_ICONS = {
   'youth-empowerment': Users,
 };
 
-const MODEST_YOUTH_IMAGE =
-  'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400';
+const MODEST_YOUTH_IMAGE = youthEmpowermentTzImg;
 
 function resolveSafeImage(url, fallback) {
   if (!url) return fallback;
@@ -50,7 +50,8 @@ function resolveSafeImage(url, fallback) {
     url.includes('1529156069898') ||
     url.includes('1488521787991') ||
     url.includes('1531482615713') ||
-    url.includes('1522071820081')
+    url.includes('1522071820081') ||
+    url.includes('6281986')
   ) {
     return MODEST_YOUTH_IMAGE;
   }

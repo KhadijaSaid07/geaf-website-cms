@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import api from '../../services/api';
 import { AnimatedWords, MotionPicture, PageTransition } from '../../components/common/MotionPrimitives';
 import StatusBadge from '../../components/common/StatusBadge';
+import youthEmpowermentTzImg from '../../assets/youth-empowerment-tz.jpg';
 
-const MODEST_YOUTH_IMAGE =
-  'https://images.pexels.com/photos/6281986/pexels-photo-6281986.jpeg?auto=compress&cs=tinysrgb&w=1400';
+const MODEST_YOUTH_IMAGE = youthEmpowermentTzImg;
 
 function resolveProgramHero(url) {
   if (!url) return '';
@@ -14,7 +14,8 @@ function resolveProgramHero(url) {
     url.includes('1529156069898') ||
     url.includes('1488521787991') ||
     url.includes('1531482615713') ||
-    url.includes('1522071820081')
+    url.includes('1522071820081') ||
+    url.includes('6281986')
   ) {
     return MODEST_YOUTH_IMAGE;
   }
